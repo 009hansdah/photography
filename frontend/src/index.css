@@ -173,13 +173,9 @@ button {
   bottom: -4px;
   left: 0;
   width: 0;
-  height: 2px;
-  background: var(--color-ink);
+  height: 3px;
+  background: linear-gradient(90deg, #e2e200, rgba(0, 0, 0, 0));
   transition: width var(--duration-normal) var(--ease-out-expo);
-}
-
-.navbar__link.is-active::after {
-  width: 100%;
 }
 
 .navbar__link.is-active::after {
@@ -373,12 +369,63 @@ button {
 }
 
 /* ─── Grid View ─── */
+.grid-page {
+  min-height: 100vh;
+  background: var(--color-paper);
+  padding-top: calc(var(--nav-height) + 12px);
+}
+
+.grid-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px var(--section-pad) 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.grid-filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.grid-filter-pill {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 7px 16px 10px;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.25s ease;
+}
+
+.grid-filter-pill:hover {
+  opacity: 0.5;
+}
+
+.grid-filter-pill.is-active {
+  opacity: 1;
+}
+
+.grid-filter-pill.is-active::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 2px;
+  height: 3px;
+  /* border-radius: 999px; */
+  background: linear-gradient(90deg, #e2e200, rgba(0, 0, 0, 0));
+}
+
 .grid-view {
   display: grid;
   grid-template-columns: repeat(var(--cols, 3), 1fr);
   gap: var(--grid-gap);
-  padding: calc(var(--nav-height) + 24px) var(--section-pad) var(--section-pad);
-  min-height: 100vh;
+  padding: 0 var(--section-pad) var(--section-pad);
   background: var(--color-paper);
 }
 
